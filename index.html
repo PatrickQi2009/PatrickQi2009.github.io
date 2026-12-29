@@ -333,6 +333,32 @@
       margin-bottom: 16px;
     }
 
+    /* Additional Demo Grid */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .demo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+    .demo-card:hover {
+      border-color: #36415c;
+    }
+    .demo-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 16px 18px 4px;
+    }
+    .demo-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 0 18px 16px;
+    }
     /* Footer */
     footer {
       border-top: 1px solid var(--border-color);
@@ -444,6 +470,65 @@
             </div>
           </div>
         </article>
+
+        <!-- Additional Video Demos -->
+        <div class="demo-grid">
+          <article class="demo-card">
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/kDiJKeQzEKs"
+                title="GAMESCI Gallery In ARTINNO TOWN"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <h3>GAMESCI Gallery In ARTINNO TOWN</h3>
+            <p>0:43 · Real-time 3D environment demo</p>
+          </article>
+
+          <article class="demo-card">
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/DTb_U1Wag1U"
+                title="AudioReactiveParticles &amp; Lighting A"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <h3>AudioReactiveParticles &amp; Lighting A</h3>
+            <p>3:43 · Audio-reactive particles and lighting</p>
+          </article>
+
+          <article class="demo-card">
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/KXRDReX5VSw"
+                title="TheSkyCastleOfSuZhou"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <h3>TheSkyCastleOfSuZhou</h3>
+            <p>2:01 · Real-time 3D environment demo</p>
+          </article>
+
+          <article class="demo-card">
+            <div class="video-wrapper">
+              <iframe
+                src="https://www.youtube.com/embed/HYMBRZqiLZE"
+                title="Snowman Legion"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <h3>Snowman Legion</h3>
+            <p>2:52 · Real-time 3D scene demo</p>
+          </article>
+        </div>
 
         <!-- Project 2 -->
         <article class="project-card">
