@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mingman Zhang — Interactive Media & Computer Science Portfolio</title>
+  <style>
+    :root {
+      --bg-primary: #0b0d12;
+      --bg-card: #131722;
+      --bg-card-hover: #181d2b;
+      --border-color: #232a3b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --tag-bg: #1e2536;
+      --max-width: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    a:hover {
+      opacity: 0.8;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101c;
+      border-color: var(--accent);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Featured Project Cards (Full-Width Media + Technical Breakdown) */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      border-color: #36415c;
+    }
+
+    /* Responsive 16:9 Video Wrapper */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 Aspect Ratio */
+      background: #07090d;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .video-wrapper iframe,
+    .video-wrapper .video-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, #161d2e 0%, #090b10 100%);
+    }
+
+    .video-placeholder span {
+      font-size: 0.85rem;
+      margin-top: 8px;
+      color: #64748b;
+    }
+
+    .project-body {
+      padding: 28px 32px;
+    }
+
+    .project-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .project-meta {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 600;
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--tag-bg);
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #2b344a;
+    }
+
+    .project-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .detail-block h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .detail-block p {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+    }
+
+    .attribution {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Engineering & Research Grid */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-2px);
+      border-color: #36415c;
+    }
+
+    .mini-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    .mini-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Responsive Adjustments */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 48px 0 40px;
+      }
+
+      .project-body {
+        padding: 20px;
+      }
+
+      .project-details {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <div class="logo">Mingman Zhang</div>
+      <nav class="nav-links">
+        <a href="#interactive">Interactive & 3D</a >
+        <a href="#software">Software & HCI</a >
+        <a href="#contact">Contact</a >
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="container">
+    <section class="hero">
+      <span class="hero-badge">Portfolio & Technical Demos</span>
+      <h1>Real-Time Audio-Visual Systems & Human-Centered Software</h1>
+      <p>
+        I build real-time 3D architectural visualizations, camera-only interactive installations with confidence-threshold gating, and full-stack audio/AI utilities—exploring how computation shapes spatial perception and human trust.
+      </p >
+      <div class="hero-actions">
+        <a href="#interactive" class="btn btn-primary">Watch Project Demos</a >
+        <!-- 替换为你的 GitHub 主页链接 -->
+        <a href="https://github.com/peiyuganlin" target="_blank" rel="noopener" class="btn">GitHub Profile ↗</a >
+        <a href="mailto:qipeilin2009@gmail.com" class="btn">Email Me</a >
+      </div>
+    </section>
+
+    <!-- Featured Interactive & Real-Time 3D Projects -->
+    <section id="interactive">
+      <div class="section-header">
+        <h2>Interactive Media & Real-Time 3D</h2>
+        <p>Selected works in Unreal Engine 5, TouchDesigner, and real-time audio-reactive pipelines.</p >
+      </div>
+
+      <div class="project-list">
+
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/xfu2c2B1ujU"
+              title="Daylight Entertainment — Work in Progress"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-title">Daylight Entertainment — Work in Progress</h3>
+              <span class="project-meta">Real-Time 3D Video · Audio-Reactive Lighting</span>
+            </div>
+
+            <div class="tags">
+              <span class="tag">Unreal Engine 5</span>
+              <span class="tag">Lumen GI</span>
+              <span class="tag">Blueprints</span>
+              <span class="tag">Ultimate Vocal Remover</span>
+              <span class="tag">Movie Render Queue</span>
+            </div>
+
+            <div class="project-details">
+              <div class="detail-block">
+                <h4>Overview</h4>
+                <p>An audio-reactive architectural visualization exploring spatial rhythm and dynamic illumination inside a multi-level contemporary gallery environment.</p >
+              </div>
+              <div class="detail-block">
+                <h4>Technical Pipeline</h4>
+                <p>Separated vocal, drum, and instrumental stems via UVR to drive frame-accurate UE5 lighting intensities, color temperatures, and physical camera cuts.</p >
+              </div>
+            </div>
+
+            <div class="attribution">
+              <strong>Attribution:</strong> Independent project; base 3D architectural models created by the project team, with guidance from mentor Johnson.
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="video-wrapper">
+            <div class="video-placeholder">
+              <strong>[ Video Embed Slot 2: Camera-Only Interactive Installation ]</strong>
+              <span>Show real-time webcam tracking + large-screen visual response</span>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-title">RGB Camera-Only Interactive Spatial Installation</h3>
+              <span class="project-meta">Real-Time Vision · Interactive System</span>
+            </div>
+
+            <div class="tags">
+              <span class="tag">TouchDesigner</span>
+              <span class="tag">MediaPipe (GPU)</span>
+              <span class="tag">CHOP Networks</span>
+              <span class="tag">Python</span>
+            </div>
+
+            <div class="project-details">
+              <div class="detail-block">
+                <h4>Overview</h4>
+                <p>An offline, large-screen single-player installation engineered for low-friction public spaces without LiDAR or specialized depth sensors.</p >
+              </div>
+              <div class="detail-block">
+                <h4>Technical Pipeline</h4>
+                <p>Paired standard RGB video input with local GPU-accelerated MediaPipe tracking and explicit CHOP confidence-threshold gating to prevent noisy sensor jitter.</p >
+              </div>
+            </div>
+
+            <div class="attribution">
+              <strong>Role:</strong> Lead system architect & real-time pipeline developer.
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Software Engineering & HCI Research -->
+    <section id="software">
+      <div class="section-header">
+        <h2>Software Systems & HCI Research</h2>
+        <p>Empirical research and engineering tools built across Python, FastAPI, and JavaScript.</p >
+      </div>
+
+      <div class="grid-cards">
+
+        <!-- Card 1 -->
+        <div class="mini-card">
+          <div>
+            <h3>Algorithmic Hiring Bias & Trust Thresholds</h3>
+            <p>
+              Conducted empirical human-computer interaction research demonstrating that surfacing three key algorithmic explanations before user trust drops below a critical threshold reduced inter-group trust gaps from 15.7 to 3.2.
+            </p >
+          </div>
+          <div class="tags" style="margin-bottom: 0;">
+            <span class="tag">HCI Research</span>
+            <span class="tag">Explainable AI</span>
+            <span class="tag">Data Analysis</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="mini-card">
+          <div>
+            <h3>VoxServe — Streaming Audio Backend</h3>
+            <p>
+              A 716-line Python and FastAPI audio-streaming service implementing HLS M3U8 playlist generation, multi-format transcoding, and sentence-level asynchronous segmentation queues.
+            </p >
+          </div>
+          <div class="tags" style="margin-bottom: 0;">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">HLS / M3U8</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="mini-card">
+          <div>
+            <h3>LinguaLens & VoiceFlow</h3>
+            <p>
+              Built dual-world Chrome Side Panel extension with streaming incremental rendering (LinguaLens) and a cross-platform Qt edge-AI voice utility with VAD sentence segmentation (VoiceFlow).
+            </p >
+          </div>
+          <div class="tags" style="margin-bottom: 0;">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Chrome API</span>
+            <span class="tag">Qt / Edge AI</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <p>Mingman Zhang · Applicant for Fall 2027 Undergraduate Admission</p >
+      <p style="margin-top: 6px;">
+        <a href="mailto:qipeilin2009@gmail.com">qipeilin2009@gmail.com</a > ·
+        <a href="https://github.com/peiyuganlin" target="_blank" rel="noopener">GitHub</a >
+      </p >
+    </div>
+  </footer>
+
+</body>
+</html>
