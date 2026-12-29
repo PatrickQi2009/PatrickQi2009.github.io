@@ -333,32 +333,6 @@
       margin-bottom: 16px;
     }
 
-    /* Additional Demo Grid */
-    .demo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-    }
-    .demo-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      overflow: hidden;
-      transition: border-color 0.25s ease;
-    }
-    .demo-card:hover {
-      border-color: #36415c;
-    }
-    .demo-card h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 16px 18px 4px;
-    }
-    .demo-card p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      padding: 0 18px 16px;
-    }
     /* Footer */
     footer {
       border-top: 1px solid var(--border-color);
@@ -471,100 +445,82 @@
           </div>
         </article>
 
-        <!-- Additional Video Demos -->
-        <div class="demo-grid">
-          <article class="demo-card">
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/kDiJKeQzEKs"
-                title="GAMESCI Gallery In ARTINNO TOWN"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-              </iframe>
-            </div>
-            <h3>GAMESCI Gallery In ARTINNO TOWN</h3>
-            <p>0:43 · Real-time 3D environment demo</p>
-          </article>
-
-          <article class="demo-card">
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/DTb_U1Wag1U"
-                title="AudioReactiveParticles &amp; Lighting A"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-              </iframe>
-            </div>
-            <h3>AudioReactiveParticles &amp; Lighting A</h3>
-            <p>3:43 · Audio-reactive particles and lighting</p>
-          </article>
-
-          <article class="demo-card">
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/KXRDReX5VSw"
-                title="TheSkyCastleOfSuZhou"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-              </iframe>
-            </div>
-            <h3>TheSkyCastleOfSuZhou</h3>
-            <p>2:01 · Real-time 3D environment demo</p>
-          </article>
-
-          <article class="demo-card">
-            <div class="video-wrapper">
-              <iframe
-                src="https://www.youtube.com/embed/HYMBRZqiLZE"
-                title="Snowman Legion"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen>
-              </iframe>
-            </div>
-            <h3>Snowman Legion</h3>
-            <p>2:52 · Real-time 3D scene demo</p>
-          </article>
-        </div>
-
         <!-- Project 2 -->
         <article class="project-card">
           <div class="video-wrapper">
-            <div class="video-placeholder">
-              <strong>[ Video Embed Slot 2: Camera-Only Interactive Installation ]</strong>
-              <span>Show real-time webcam tracking + large-screen visual response</span>
-            </div>
+            <iframe
+              src="https://www.youtube.com/embed/kDiJKeQzEKs"
+              title="GAMESCI Gallery in ARTINNO TOWN"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
           </div>
 
           <div class="project-body">
             <div class="project-top">
-              <h3 class="project-title">RGB Camera-Only Interactive Spatial Installation</h3>
-              <span class="project-meta">Real-Time Vision · Interactive System</span>
+              <h3 class="project-title">GAMESCI Gallery in ARTINNO TOWN</h3>
+              <span class="project-meta">0:43 · Real-Time 3D</span>
             </div>
+          </div>
+        </article>
 
-            <div class="tags">
-              <span class="tag">TouchDesigner</span>
-              <span class="tag">MediaPipe (GPU)</span>
-              <span class="tag">CHOP Networks</span>
-              <span class="tag">Python</span>
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/DTb_U1Wag1U"
+              title="Audio-Reactive Particles &amp; Lighting"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-title">Audio-Reactive Particles &amp; Lighting</h3>
+              <span class="project-meta">3:43 · Audio-Reactive Visuals</span>
             </div>
+          </div>
+        </article>
 
-            <div class="project-details">
-              <div class="detail-block">
-                <h4>Overview</h4>
-                <p>An offline, large-screen single-player installation engineered for low-friction public spaces without LiDAR or specialized depth sensors.</p >
-              </div>
-              <div class="detail-block">
-                <h4>Technical Pipeline</h4>
-                <p>Paired standard RGB video input with local GPU-accelerated MediaPipe tracking and explicit CHOP confidence-threshold gating to prevent noisy sensor jitter.</p >
-              </div>
+        <!-- Project 4 -->
+        <article class="project-card">
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/KXRDReX5VSw"
+              title="The Sky Castle of Suzhou"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-title">The Sky Castle of Suzhou</h3>
+              <span class="project-meta">2:01 · Real-Time 3D</span>
             </div>
+          </div>
+        </article>
 
-            <div class="attribution">
-              <strong>Role:</strong> Lead system architect & real-time pipeline developer.
+        <!-- Project 5 -->
+        <article class="project-card">
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/HYMBRZqiLZE"
+              title="Snowman Legion"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-title">Snowman Legion</h3>
+              <span class="project-meta">2:52 · Real-Time 3D</span>
             </div>
           </div>
         </article>
