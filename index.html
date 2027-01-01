@@ -292,6 +292,20 @@
       color: #e2e8f0;
     }
 
+    .project-intro {
+      margin-bottom: 18px;
+    }
+
+    .project-intro p {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .project-intro p:last-child {
+      margin-bottom: 0;
+    }
+
     .attribution {
       font-size: 0.85rem;
       color: var(--text-muted);
@@ -429,19 +443,13 @@
               <span class="tag">Movie Render Queue</span>
             </div>
 
-            <div class="project-details">
-              <div class="detail-block">
-                <h4>Overview</h4>
-                <p>An audio-reactive architectural visualization exploring spatial rhythm and dynamic illumination inside a multi-level contemporary gallery environment.</p >
-              </div>
-              <div class="detail-block">
-                <h4>Technical Pipeline</h4>
-                <p>Separated vocal, drum, and instrumental stems via UVR to drive frame-accurate UE5 lighting intensities, color temperatures, and physical camera cuts.</p >
-              </div>
+            <div class="project-intro">
+              <p>How much of an office complex do you see on the walk from the gate to your desk? In Daylight Entertainment, I gave the viewer only glimpses of the building at first. I wanted the walk through the grounds to feel familiar by the time the camera rose above them.</p>
+              <p>The film opens on a low sun beside the dark edge of a building. As the camera moves through the grounds, shadows from the trees cross the frame. About a minute in, a curved white wall fills the frame, leaving a sliver of roof visible above it. The camera lingers there before turning into the courtyard. From above, the umbrellas and their shadows form a pattern. After dark, individual windows draw the eye back to the scale of a single room.</p>
             </div>
 
             <div class="attribution">
-              <strong>Attribution:</strong> Independent project; base 3D architectural models created by the project team, with guidance from mentor Johnson.
+              My team built the architectural model. With guidance from my mentor, Johnson Liu, I lit the scene in Unreal Engine 5, planned the camera moves and edited the sequence to music. I used the phrasing of the track to decide when to hold a view, speed up the camera or let a change in light carry us into the next shot.
             </div>
           </div>
         </article>
@@ -463,6 +471,15 @@
               <h3 class="project-title">The Sky Castle of Suzhou</h3>
               <span class="project-meta">2:01 · Real-Time 3D</span>
             </div>
+
+            <div class="project-intro">
+              <p>Protective scaffolding surrounds the old temple at the center of this cyberpunk-inspired architectural complex in Suzhou. In close views, the steel bars divide the roofs into narrow sections. Seen from above, the same grid makes it possible to pick out the temple among the apartment blocks and shops.</p>
+              <p>I used the scaffolding to position architectural and stage lights and added simulated cold sparks. I coordinated their timing with the façades facing the temple, so a change in light could travel across the square. The film moves between the warm light on the eaves and the blues and purples of the surrounding buildings.</p>
+            </div>
+
+            <div class="attribution">
+              I adapted the system I built for Audio-Reactive Particles &amp; Lighting to drive the sequence. The fixtures respond to frequency data extracted from each recording before playback. Changing the recording gives the same site a different rhythm. My team created the architectural model. I designed the lighting and camera sequence and integrated the audio controls with guidance from Johnson Liu.
+            </div>
           </div>
         </article>
 
@@ -482,6 +499,17 @@
             <div class="project-top">
               <h3 class="project-title">Audio-Reactive Particles &amp; Lighting</h3>
               <span class="project-meta">3:43 · Audio-Reactive Visuals</span>
+            </div>
+
+            <div class="project-intro">
+              <p>The same arrangement of blue tubes and particles appears in videos A and B. I changed the recording between the two versions to see how much of a light show I could leave to the music. The outer tubes brighten and dim as different parts of the recording come forward. In the center, a cluster of particles changes speed.</p>
+              <p>I used Unreal Engine's ConstantQNRT analyzer to process each track before playback. The constant-Q transform divides the spectrum into bands that get wider at higher frequencies. I set up 96 bands starting at 40 Hz, with 12 bands per octave. Each step corresponds to a semitone, and the analysis spans roughly eight octaves, from low bass to around 10 kHz.</p>
+              <p>During playback, I multiply Playback Percent by the track's duration to find the current time in seconds. The Get Normalized Channel Constant Q at Time node returns each band's energy at that instant. A Blueprint loop feeds those values to the virtual fixtures, updating the brightness of the blue tubes frame by frame. The array simulates a bank of stage lights controlled through DMX512.</p>
+              <p>The inner layer borrows from the way an LED wall maps an image to individual pixels. I use the levels in selected frequency bands to set the speed of the Niagara particles. I limit the range so viewers can follow the motion even in the loudest passages.</p>
+            </div>
+
+            <div class="attribution">
+              I developed the system independently with guidance from Johnson Liu.
             </div>
           </div>
         </article>
@@ -523,6 +551,15 @@
               <h3 class="project-title">Snowman Legion</h3>
               <span class="project-meta">2:52 · Real-Time 3D</span>
             </div>
+
+            <div class="project-intro">
+              <p>A stopwatch ticks over the sound of wind and distant birds. Low among the snowmen, the camera looks past the backs of their heads toward a row of green beams. The lights come on one at a time. Each catches the falling snow for a moment, making the shape of the beam visible in the air.</p>
+              <p>I kept the palette to green and white. In classical Chinese art, I've always liked the way a small part of a landscape can suggest how far it extends beyond the frame. I tried to get that effect by moving past the figures in profile and looking over their shoulders. For a while the figures stay in silhouette. The white lights come on together as the camera pulls back to reveal the formation. From overhead, the spaces between the figures are as easy to see as the figures themselves.</p>
+            </div>
+
+            <div class="attribution">
+              My team supplied the architectural model. I created the lighting sequence, snow effects, camera movement and sound design independently.
+            </div>
           </div>
         </article>
 
@@ -542,6 +579,16 @@
             <div class="project-top">
               <h3 class="project-title">Arclighting UE5 Extension — Part One (Commentary)</h3>
               <span class="project-meta">2:28 · UE5 Tooling · Commentary</span>
+            </div>
+
+            <div class="project-intro">
+              <p>To place a row of lights on a curved façade, I used to rotate each fixture, zoom in and check the gap between it and the wall. A small change in slope meant doing much of that work again. The fixture specifications gave me wattage and a choice of color temperatures. In Unreal Engine 5, I was working with light output and intensity in units such as lumens and candelas.</p>
+              <p>I built an extension around a Rect Light Blueprint to keep the fixture settings together. I can choose a wattage and a color temperature from preset values, select an IES photometric profile for the light distribution and check the fit against the wall. The presets match the options available for each fixture.</p>
+              <p>Attach to Mounting Surface aligns the fixture with a flat, sloped or curved surface. Enable Estimate Illumination gives me an estimate of the illuminance on the surface I'm lighting.</p>
+            </div>
+
+            <div class="attribution">
+              I developed the extension with my mentor's guidance.
             </div>
           </div>
         </article>
@@ -563,6 +610,10 @@
               <h3 class="project-title">Arclighting UE5 Extension — Part Two (Commentary)</h3>
               <span class="project-meta">2:55 · UE5 Tooling · Commentary</span>
             </div>
+
+            <div class="project-intro">
+              <p>Continuation of the Arclighting UE5 Extension walkthrough described in Part One above.</p>
+            </div>
           </div>
         </article>
 
@@ -582,6 +633,15 @@
             <div class="project-top">
               <h3 class="project-title">GAMESCI Gallery in ARTINNO TOWN</h3>
               <span class="project-meta">0:43 · Real-Time 3D</span>
+            </div>
+
+            <div class="project-intro">
+              <p>A pool lies below the mountainside gallery in our team's model. The gallery's connection to Black Myth: Wukong reminded me of the Water Curtain Cave in Journey to the West. I magnified the ripples on the pool and projected their movement across the hills around the building. A small disturbance on the water could travel the length of a rock face.</p>
+              <p>I used the sound of running water alone, drawing on the quiet of a river crossing late in the game. What interested me was the difference in scale between the stream you seem to hear close by and the movement you can see across the hillside.</p>
+            </div>
+
+            <div class="attribution">
+              My team built the architectural model. I developed the projections, lighting and sound design independently.
             </div>
           </div>
         </article>
@@ -603,6 +663,16 @@
               <h3 class="project-title">MINISO Corporate IP Exhibition Hall</h3>
               <span class="project-meta">0:50 · Real-Time 3D</span>
             </div>
+
+            <div class="project-intro">
+              <p>ABAO, the Butterfly Singer, has her back to the audience when the lights come up. A thin rim of light around her silhouette gives viewers a chance to recognize her before they see her face.</p>
+              <p>For this study of a MINISO collectible, I adapted a three-point lighting setup to a small rotating stage. I kept the backlight prominent at first and timed the rotation to the gradual rise in the music. Her profile comes into view first. The stage brings her face into full light as the music peaks.</p>
+              <p>For me, the appeal of an ABAO figure lies in the sense of having someone familiar nearby. The slow turn gave me a way to suggest how it feels to recognize someone from behind and wait for them to look your way.</p>
+            </div>
+
+            <div class="attribution">
+              I used Tencent Hunyuan3D to generate the 3D model of the existing character. I designed the staging, lighting and timing independently.
+            </div>
           </div>
         </article>
 
@@ -622,6 +692,16 @@
             <div class="project-top">
               <h3 class="project-title">SyberSky2077 (Commentary)</h3>
               <span class="project-meta">3:00 · Real-Time 3D · Commentary</span>
+            </div>
+
+            <div class="project-intro">
+              <p>I turned the Suzhou site featured in my architectural film The Sky Castle of Suzhou into a level for a third-person shooter. The camera in the film follows a route I set. In the game, players can turn away from the building at any moment. I needed a way to give them immediate feedback about a hit while keeping the rest of the scene in view.</p>
+              <p>In my first version, I connected Blueprints in Unreal Engine 5 with Cast To nodes. Those casts created hard references to specific Blueprint classes. Loading one Blueprint could bring in assets used by another, even when the cast itself never ran. A single change meant checking several other Blueprints.</p>
+              <p>I switched the health system to an Event Dispatcher. When health changes, the HealthComp component broadcasts OnHealthChanged once. The health bar, damage numbers, blood effects and reactions from nonplayer characters can each respond to the same message. I can add or revise a visual cue by changing only the part of the game that displays it.</p>
+            </div>
+
+            <div class="attribution">
+              In my tests, the memory footprint of one Blueprint fell from hundreds of megabytes to tens of megabytes. My team built the architectural model. I developed the gameplay and feedback systems with guidance from Johnson Liu.
             </div>
           </div>
         </article>
@@ -662,6 +742,15 @@
             <div class="project-top">
               <h3 class="project-title">Beidaihe Different Art Town — Gate</h3>
               <span class="project-meta">5:20 · Real-Time 3D</span>
+            </div>
+
+            <div class="project-intro">
+              <p>The most active part of this lighting study is the pavement. I placed the camera directly overhead so the moving projection on the ground would stay in view. From that angle, the sculptural entrance frame and the wave sculptures compete for the same small area of the picture.</p>
+              <p>I gave the frame and the sculptures separate lighting cues. After the opening, the lights on the façades settle into a pattern of small, cross-shaped stars. The frame and the waves light up in turn, leaving time to follow the projection between them. I used RGBW linear fixtures, projectors and lasers to carry light from the ground up the buildings and into the air. The music stays low in the mix, and its pulse sets the timing of the changes.</p>
+            </div>
+
+            <div class="attribution">
+              My team built the architectural model. I handled the camera work, lighting, projection and sound independently.
             </div>
           </div>
         </article>
